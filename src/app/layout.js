@@ -7,6 +7,7 @@ import Footer from '@/components/Footer';
 import WhatsAppButton from '@/components/WhatsAppButton';
 import { CartProvider } from '@/components/CartContext';
 import JsonLd from '@/components/JsonLd';
+import SmoothScroll from '@/components/SmoothScroll';
 
 const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://www.rhasons.com.pk').replace(/\/+$/, '');
 const DEFAULT_TITLE = 'Khilafat Detergent | Detergent Powder in Pakistan — RH & Sons';
@@ -106,6 +107,7 @@ export default async function RootLayout({ children }) {
           <JsonLd data={organizationJsonLd} />
         </head>
         <body className="font-body antialiased">
+          <SmoothScroll />
           <CartProvider>
             <Header settings={settings} />
             <main>{children}</main>

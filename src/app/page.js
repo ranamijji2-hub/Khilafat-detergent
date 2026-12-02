@@ -24,17 +24,15 @@ export default async function HomePage() {
   return (
     <>
       <HeroSlider banners={banners} />
-
       <WhyChooseUs items={settings.whyChooseUs} />
 
-      {/* Company introduction */}
-      <section className="mx-auto max-w-6xl px-4 py-16 sm:py-20">
-        <div className="grid items-center gap-10 lg:grid-cols-2">
-          <div>
+      <section className="mx-auto max-w-6xl px-4 py-12 sm:py-20">
+        <div className="grid items-center gap-8 sm:gap-10 lg:grid-cols-2">
+          <div className="min-w-0">
             <span className="text-xs font-bold uppercase tracking-widest text-secondary">{settings.companyName}</span>
-            <h2 className="mt-2 font-heading text-3xl font-extrabold text-ink sm:text-4xl">{settings.about.heading}</h2>
-            <p className="mt-4 text-base leading-relaxed text-ink/65">{settings.about.body}</p>
-            <div className="mt-6 grid grid-cols-3 gap-4">
+            <h2 className="mt-2 font-heading text-2xl font-extrabold text-ink sm:text-4xl">{settings.about.heading}</h2>
+            <p className="mt-4 text-sm leading-relaxed text-ink/65 sm:text-base">{settings.about.body}</p>
+            <div className="mt-6 grid grid-cols-3 gap-2 sm:gap-4">
               <Stat value={`${new Date().getFullYear() - Number(settings.about.foundedYear)}+`} label="Years of Trust" />
               <Stat value="5" label="Pack Sizes" />
               <Stat value="100%" label="Cash on Delivery" />
@@ -47,24 +45,21 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* Available sizes / featured products */}
-      <section className="water-bg py-16 sm:py-20">
+      <section className="water-bg py-12 sm:py-20">
         <div className="mx-auto max-w-7xl px-4">
           <div className="text-center">
             <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-secondary">
               <Sparkles size={14} /> Our Products
             </span>
-            <h2 className="mt-2 font-heading text-3xl font-extrabold text-ink sm:text-4xl">Available in Multiple Sizes</h2>
+            <h2 className="mt-2 font-heading text-2xl font-extrabold text-ink sm:text-4xl">Available in Multiple Sizes</h2>
             <div className="mx-auto mt-3 h-1.5 w-16 rounded-full bg-accent" />
           </div>
 
-          <div className="mt-10 grid grid-cols-2 gap-5 sm:grid-cols-3 lg:grid-cols-5">
-            {products.map((p) => (
-              <ProductCard key={p.id} product={p} />
-            ))}
+          <div className="mt-7 grid grid-cols-1 gap-3 sm:mt-10 sm:grid-cols-2 sm:gap-5 md:grid-cols-3 lg:grid-cols-5">
+            {products.map((p) => <ProductCard key={p.id} product={p} />)}
           </div>
 
-          <div className="mt-10 text-center">
+          <div className="mt-8 text-center sm:mt-10">
             <Link href="/products" className="btn-primary inline-flex items-center gap-2 rounded-full px-7 py-3 text-sm font-bold shadow-soft">
               View All Products <ArrowRight size={18} />
             </Link>
@@ -72,27 +67,20 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* Categories */}
       {categories.length > 0 && (
-        <section className="mx-auto max-w-6xl px-4 py-16 sm:py-20">
+        <section className="mx-auto max-w-6xl px-4 py-12 sm:py-20">
           <div className="text-center">
             <span className="text-xs font-bold uppercase tracking-widest text-secondary">Shop by Category</span>
-            <h2 className="mt-2 font-heading text-3xl font-extrabold text-ink sm:text-4xl">Product Categories</h2>
+            <h2 className="mt-2 font-heading text-2xl font-extrabold text-ink sm:text-4xl">Product Categories</h2>
           </div>
-          <div className="mt-8 flex flex-wrap justify-center gap-4">
+          <div className="mt-8 flex flex-wrap justify-center gap-3 sm:gap-4">
             {categories.map((c) => (
-              <Link
-                key={c}
-                href={`/products?category=${encodeURIComponent(c)}`}
-                className="rounded-2xl border border-primary/15 bg-white px-8 py-6 text-center shadow-card transition hover:-translate-y-1 hover:shadow-soft"
-              >
+              <Link key={c} href={`/products?category=${encodeURIComponent(c)}`} className="rounded-2xl border border-primary/15 bg-white px-6 py-5 text-center shadow-card transition hover:-translate-y-1 hover:shadow-soft sm:px-8 sm:py-6">
                 <div className="font-heading text-lg font-bold text-primary">{c}</div>
-                <div className="mt-1 text-xs text-ink/50">
-                  {products.filter((p) => p.category === c).length} sizes available
-                </div>
+                <div className="mt-1 text-xs text-ink/50">{products.filter((p) => p.category === c).length} sizes available</div>
               </Link>
             ))}
-            <div className="rounded-2xl border border-dashed border-primary/20 bg-white/50 px-8 py-6 text-center text-ink/40">
+            <div className="rounded-2xl border border-dashed border-primary/20 bg-white/50 px-6 py-5 text-center text-ink/40 sm:px-8 sm:py-6">
               <div className="font-heading text-lg font-bold">More Coming Soon</div>
               <div className="mt-1 text-xs">New categories added from Admin Panel</div>
             </div>
@@ -109,9 +97,9 @@ export default async function HomePage() {
 
 function Stat({ value, label }) {
   return (
-    <div className="rounded-xl bg-primary/5 px-3 py-4 text-center">
-      <div className="font-heading text-xl font-extrabold text-primary">{value}</div>
-      <div className="mt-0.5 text-[11px] font-medium text-ink/50">{label}</div>
+    <div className="rounded-xl bg-primary/5 px-2 py-3 text-center sm:px-3 sm:py-4">
+      <div className="font-heading text-lg font-extrabold text-primary sm:text-xl">{value}</div>
+      <div className="mt-0.5 text-[10px] font-medium text-ink/50 sm:text-[11px]">{label}</div>
     </div>
   );
 }
